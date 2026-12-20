@@ -1,0 +1,18 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+private_models/
+instance/
+mopro_TA_Absen_muka/
+
+# Flutter build and editor artifacts
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+.vscode/
+
+# Temporary Office files
+~$*.docx

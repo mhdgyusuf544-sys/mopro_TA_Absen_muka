@@ -1,0 +1,36 @@
+{% extends 'base.html' %}{% block title %}Login Admin{% endblock %}{% block
+content %}
+<div class="login-wrap">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <div class="brand-mark"><i class="bi bi-shield-lock"></i></div>
+      <div class="eyebrow mt-3">AREA ADMIN</div>
+      <h1 class="page-title fs-3">Masuk ke dashboard</h1>
+      <p class="text-secondary">
+        Kelola pengguna, pengaturan, dan laporan absensi.
+      </p>
+      <div id="login-error" class="alert alert-danger d-none"></div>
+      <form id="login-form">
+        <label class="form-label mt-2">Nama pengguna</label
+        ><input
+          name="username"
+          class="form-control form-control-lg"
+          required
+          autocomplete="username"
+        /><label class="form-label mt-3">Kata sandi</label
+        ><input
+          name="password"
+          type="password"
+          class="form-control form-control-lg"
+          required
+          autocomplete="current-password"
+        /><button class="btn btn-primary w-100 btn-lg mt-4">
+          Masuk <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}{% block scripts %}
+<script src="{{ url_for('static',filename='js/login.js') }}"></script>
+{% endblock %}

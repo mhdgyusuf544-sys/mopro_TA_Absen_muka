@@ -1,0 +1,11 @@
+mysqld: Can't open shared library 'C:\laragon\bin\mysql\mysql-8.0.30-winx64\lib\plugin\component_reference_cache.dll' (errno: 126 The specified module could not be found.)
+mysqld: Cannot load component from specified URN: 'file://component_reference_cache'.
+2026-10-10T13:35:18.973894Z 0 [Warning] [MY-010918] [Server] 'default_authentication_plugin' is deprecated and will be removed in a future release. Please use authentication_policy instead.
+2026-10-10T13:35:18.973936Z 0 [System] [MY-010116] [Server] C:\laragon\bin\mysql\mysql-8.0.30-winx64\bin\mysqld.exe (mysqld 8.0.30) starting as process 9072
+2026-10-10T13:35:19.001107Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-10-10T13:35:19.003175Z 1 [ERROR] [MY-012271] [InnoDB] The innodb_system data file 'ibdata1' must be writable
+2026-10-10T13:35:19.003644Z 1 [ERROR] [MY-012278] [InnoDB] The innodb_system data file 'ibdata1' must be writable
+2026-10-10T13:35:19.004037Z 1 [ERROR] [MY-010334] [Server] Failed to initialize DD Storage Engine
+2026-10-10T13:35:19.004973Z 0 [ERROR] [MY-010020] [Server] Data Dictionary initialization failed.
+2026-10-10T13:35:19.005536Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-10-10T13:35:19.006801Z 0 [System] [MY-010910] [Server] C:\laragon\bin\mysql\mysql-8.0.30-winx64\bin\mysqld.exe: Shutdown complete (mysqld 8.0.30)  MySQL Community Server - GPL.

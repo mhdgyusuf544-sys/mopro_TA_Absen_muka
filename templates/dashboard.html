@@ -1,0 +1,185 @@
+﻿{% extends 'base.html' %}{% block title %}Dashboard Admin{% endblock %}{% block
+content %}
+<div
+  class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4"
+>
+  <div>
+    <div class="eyebrow">RINGKASAN ADMIN</div>
+    <h1 class="page-title">Dashboard kehadiran</h1>
+    <p class="text-secondary mb-0">
+      Ringkasan absensi pada {{ today.strftime('%d %B %Y') }}.
+    </p>
+  </div>
+  <a href="{{ url_for('web.users') }}" class="btn btn-primary"
+    ><i class="bi bi-person-plus me-1"></i>Kelola pengguna</a
+  >
+</div>
+{% set hadir=(summary.hadir or 0)|int %}{% set terlambat=(summary.terlambat or
+0)|int %}{% set total_abs=(summary.total or 0)|int %}{% set
+belum=[users-total_abs,0]|max %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <span>Total pengguna</span><strong>{{ users }}</strong
+      ><i class="bi bi-people"></i>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-card green">
+      <span>Hadir tepat waktu</span><strong>{{ hadir }}</strong
+      ><i class="bi bi-check2-circle"></i>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-card amber">
+      <span>Terlambat</span><strong>{{ terlambat }}</strong
+      ><i class="bi bi-clock-history"></i>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-card violet">
+      <span>Belum hadir</span><strong>{{ belum }}</strong
+      ><i class="bi bi-person-dash"></i>
+    </div>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-xl-7">
+    <section class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between">
+          <div>
+            <div class="eyebrow">7 HARI TERAKHIR</div>
+            <h2 class="section-title">Tren kehadiran</h2>
+          </div>
+          <div class="text-end">
+            <div class="eyebrow">KEHADIRAN HARI INI</div>
+            <strong class="fs-4"
+              >{{ ((total_abs/users*100)|round|int) if users else 0 }}%</strong
+            >
+          </div>
+        </div>
+        <canvas id="attendance-chart" height="110"></canvas>
+      </div>
+    </section>
+  </div>
+  <div class="col-xl-5">
+    <section class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="eyebrow">PENGATURAN ABSENSI</div>
+        <h2 class="section-title">Jam kehadiran</h2>
+        <div id="settings-message" class="small mb-2"></div>
+        <form id="settings-form" class="row g-2">
+          <div class="col-md-4">
+            <label class="form-label small">Jam masuk</label
+            ><input
+              type="time"
+              step="60"
+              name="start_time"
+              class="form-control"
+              value="{{ settings.start_time if settings else '08:00:00' }}"
+            />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small">Selisih (menit)</label
+            ><input
+              type="number"
+              min="1"
+              max="1439"
+              step="1"
+              id="gap-minutes"
+              class="form-control"
+              value="{{ gap_minutes }}"
+            />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small">Batas terlambat</label
+            ><input
+              type="time"
+              step="60"
+              name="late_time"
+              class="form-control"
+              value="{{ settings.late_time if settings else '08:15:00' }}"
+            />
+          </div>
+          <div class="col-12">
+            <button class="btn btn-outline-primary btn-sm mt-2">
+              Simpan jam
+            </button>
+          </div>
+        </form>
+        <hr />
+        <div class="small text-secondary">
+          Jam masuk dan batas terlambat boleh memakai jam yang sama selama menit
+          batas terlambat lebih besar. Mulai pada menit batas itu, status
+          menjadi <b>Terlambat</b>.
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<section class="card border-0 shadow-sm mt-4">
+  <div class="card-body p-4">
+    <div
+      class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3"
+    >
+      <div>
+        <div class="eyebrow">DATA KEHADIRAN</div>
+        <h2 class="section-title mb-0">Catatan terbaru</h2>
+      </div>
+      <div class="d-flex gap-2">
+        <input
+          id="report-date"
+          type="date"
+          class="form-control form-control-sm"
+          value="{{ today }}"
+        /><input
+          id="report-search"
+          class="form-control form-control-sm"
+          placeholder="Cari nama, NIM, kelas"
+        /><select id="report-status" class="form-select form-select-sm">
+          <option value="">Semua status</option>
+          <option>Hadir</option>
+          <option>Terlambat</option></select
+        ><button id="search-report" class="btn btn-sm btn-outline-primary">
+          Cari</button
+        ><a
+          id="export-link"
+          class="btn btn-sm btn-success"
+          href="/api/export.csv?date={{ today }}"
+          ><i class="bi bi-download me-1"></i>CSV</a
+        >
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle" id="report-table">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>NIM / ID</th>
+            <th>Kelas</th>
+            <th>Tanggal</th>
+            <th>Jam</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in recent %}
+          <tr>
+            <td>{{ row.full_name }}</td>
+            <td>{{ row.student_id }}</td>
+            <td>{{ row.class_name }}</td>
+            <td>{{ row.attendance_date }}</td>
+            <td>{{ row.check_in_time.strftime('%H:%M:%S') }}</td>
+            <td>{{ row.status }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static',filename='js/dashboard.js') }}"></script>
+{% endblock %}

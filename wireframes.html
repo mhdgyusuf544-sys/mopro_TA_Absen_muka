@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low-Fidelity Wireframe — Absensi Muka</title>
+  <style>
+    :root { --ink:#20242a; --line:#7b8188; --soft:#eceff2; --paper:#fff; --muted:#777; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, sans-serif; color:var(--ink); background:#e9ecef; }
+    .shell { max-width:1200px; margin:auto; padding:24px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .tabs button { border:1.5px solid var(--ink); background:white; padding:9px 14px; cursor:pointer; }
+    .tabs button.active { background:var(--ink); color:white; }
+    .page { display:none; min-height:720px; border:2px solid var(--ink); background:var(--paper); }
+    .page.active { display:block; }
+    .topbar { height:64px; border-bottom:2px solid var(--ink); display:flex; align-items:center; justify-content:space-between; padding:0 24px; }
+    .brand { font-weight:bold; }
+    .nav { display:flex; gap:18px; }
+    .content { padding:24px; }
+    .eyebrow { color:var(--muted); font-size:12px; letter-spacing:1px; }
+    h1,h2,p { margin-top:8px; }
+    .title-row,.section-row,.table-head,.filter-row { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .grid { display:grid; gap:16px; }
+    .grid-2 { grid-template-columns:1fr 1fr; }
+    .grid-4 { grid-template-columns:repeat(4,1fr); }
+    .box { border:2px solid var(--line); background:white; padding:16px; }
+    .muted-box { border:2px dashed var(--line); background:var(--soft); }
+    .stat { min-height:96px; }
+    .stat strong { display:block; font-size:28px; margin-top:10px; }
+    .button { display:inline-block; border:2px solid var(--ink); padding:8px 12px; background:white; }
+    .primary { background:var(--ink); color:white; }
+    .camera { height:390px; display:grid; place-items:center; position:relative; }
+    .oval { width:210px; height:280px; border:3px solid var(--line); border-radius:50%; }
+    .status { height:390px; }
+    .clock { width:180px; text-align:center; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { border:1.5px solid var(--line); padding:10px; text-align:left; }
+    input,select { width:100%; border:1.5px solid var(--line); padding:10px; background:white; }
+    .login-layout { min-height:656px; display:grid; place-items:center; }
+    .login-card { width:min(420px,90%); }
+    .login-card input { margin:8px 0 14px; }
+    .modal-note { width:55%; margin:16px auto; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .capture { height:180px; display:grid; place-items:center; }
+    @media (max-width:760px) { .grid-2,.grid-4,.form-grid { grid-template-columns:1fr; } .nav { display:none; } .page { min-height:900px; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <h1>Low-Fidelity Wireframe — Sistem Absensi Muka</h1>
+  <div class="tabs" role="tablist">
+    <button class="active" data-page="attendance">1. Absensi</button>
+    <button data-page="login">2. Login Admin</button>
+    <button data-page="dashboard">3. Dashboard Admin</button>
+    <button data-page="users">4. Pengguna</button>
+  </div>
+
+  <section id="attendance" class="page active">
+    <header class="topbar"><div class="brand">[LOGO] Smart Face Attendance</div><div class="nav"><span>Absensi</span><span>Admin</span></div></header>
+    <main class="content">
+      <div class="title-row"><div><div class="eyebrow">ABSENSI OTOMATIS</div><h1>Smart Face Attendance</h1><p>Posisikan wajah di kamera untuk pencocokan.</p></div><div class="box clock">[WAKTU]<br>[TANGGAL]</div></div>
+      <div class="grid grid-2">
+        <div class="box"><div class="section-row"><h2>Verifikasi Wajah</h2><span class="button">● Kamera Aktif</span></div><div class="camera muted-box"><div class="oval"></div></div><p>● [Pesan deteksi / liveness]</p><p>[Catatan privasi pemrosesan wajah]</p></div>
+        <div class="box status"><div class="eyebrow">STATUS KEHADIRAN</div><div class="muted-box" style="height:280px;display:grid;place-items:center;text-align:center"><div><div>[ICON]</div><h2>[Siap / Dikenali / Belum Terdaftar]</h2><p>[Pesan hasil]</p><div class="box">Nama<br>ID<br>Status & waktu</div></div></div></div>
+      </div>
+      <div class="box" style="margin-top:16px"><div class="section-row"><h2>Absensi Terbaru</h2><span>[Hari ini]</span></div><table><thead><tr><th>Nama</th><th>NIM / ID</th><th>Waktu</th><th>Status</th></tr></thead><tbody><tr><td>[Nama]</td><td>[ID]</td><td>[Jam]</td><td>[Status]</td></tr></tbody></table></div>
+    </main>
+  </section>
+
+  <section id="login" class="page">
+    <header class="topbar"><div class="brand">[LOGO] Smart Face Attendance</div><div class="nav"><span>Absensi</span></div></header>
+    <main class="content login-layout"><div class="box login-card"><div>[ICON]</div><div class="eyebrow">AREA ADMIN</div><h1>Masuk ke Dashboard</h1><p>Kelola pengguna, pengaturan, dan laporan absensi.</p><label>Nama pengguna</label><input placeholder="admin"><label>Kata sandi</label><input type="password" placeholder="••••••••"><div class="button primary" style="text-align:center">Masuk →</div><p style="text-align:center">← Kembali ke Absensi</p></div></main>
+  </section>
+
+  <section id="dashboard" class="page">
+    <header class="topbar"><div class="brand">[LOGO] Smart Face Attendance</div><div class="nav"><span>Absensi</span><span>Dashboard</span><span>Pengguna</span><span>[Keluar]</span></div></header>
+    <main class="content">
+      <div class="title-row"><div><div class="eyebrow">RINGKASAN ADMIN</div><h1>Dashboard Kehadiran</h1><p>Ringkasan absensi pada [tanggal]</p></div><div class="button primary">+ Kelola pengguna</div></div>
+      <div class="grid grid-4"><div class="box stat">Total pengguna<strong>[X]</strong></div><div class="box stat">Hadir tepat waktu<strong>[X]</strong></div><div class="box stat">Terlambat<strong>[X]</strong></div><div class="box stat">Belum hadir<strong>[X]</strong></div></div>
+      <div class="grid grid-2" style="margin-top:16px"><div class="box"><div class="eyebrow">7 HARI TERAKHIR</div><h2>Tren Kehadiran</h2><div class="muted-box" style="height:220px;display:grid;place-items:center">[GRAFIK GARIS]</div></div><div class="box"><div class="eyebrow">PENGATURAN ABSENSI</div><h2>Jam Kehadiran</h2><div class="form-grid"><div><label>Jam masuk</label><input value="08:00"></div><div><label>Selisih</label><input value="15"></div></div><label>Batas terlambat</label><input value="08:15"><div class="button">Simpan jam</div></div></div>
+      <div class="box" style="margin-top:16px"><div class="section-row"><h2>Catatan Terbaru</h2><div class="filter-row"><input style="width:130px" value="[Tanggal]"><input style="width:180px" placeholder="Cari"><select style="width:140px"><option>Semua status</option></select><div class="button">Cari</div><div class="button">CSV</div></div></div><table><thead><tr><th>Nama</th><th>NIM / ID</th><th>Kelas</th><th>Tanggal</th><th>Jam</th><th>Status</th></tr></thead><tbody><tr><td>[Nama]</td><td>[ID]</td><td>[Kelas]</td><td>[Tanggal]</td><td>[Jam]</td><td>[Status]</td></tr></tbody></table></div>
+    </main>
+  </section>
+
+  <section id="users" class="page">
+    <header class="topbar"><div class="brand">[LOGO] Smart Face Attendance</div><div class="nav"><span>Absensi</span><span>Dashboard</span><span>Pengguna</span><span>[Keluar]</span></div></header>
+    <main class="content">
+      <div class="title-row"><div><div class="eyebrow">DATA BIOMETRIK PRIVAT</div><h1>Pengguna Terdaftar</h1><p>Kelola data pengguna dan embedding wajah.</p></div><div class="button primary">+ Daftarkan wajah</div></div>
+      <div class="box"><div class="section-row"><h2>Daftar Pengguna</h2><input style="width:200px" placeholder="Cari"></div><table><thead><tr><th>Nama</th><th>NIM / ID</th><th>Kelas / Divisi</th><th>Email</th><th>Aksi</th></tr></thead><tbody><tr><td>[Nama]</td><td>[ID]</td><td>[Kelas]</td><td>[Email]</td><td>[Edit] [Hapus]</td></tr></tbody></table></div>
+      <div class="box modal-note"><div class="section-row"><h2>Modal: Daftarkan Pengguna</h2><span>[X]</span></div><div class="eyebrow">PENDAFTARAN</div><div class="form-grid"><div><label>Nama lengkap</label><input></div><div><label>NIM / ID</label><input></div><div><label>Kelas / Divisi</label><input></div><div><label>Email</label><input></div></div><h3>Sampel Wajah [0/3]</h3><div class="capture muted-box"><div style="text-align:center">[AREA KAMERA]<br><div class="button">Ambil sampel</div></div></div><p>[ ] Saya memperoleh persetujuan pemrosesan data biometrik.</p><div class="button primary">Simpan pendaftaran</div></div>
+    </main>
+  </section>
+</div>
+<script>
+  document.querySelectorAll('.tabs button').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById(button.dataset.page).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

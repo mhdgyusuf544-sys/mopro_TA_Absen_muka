@@ -1,0 +1,157 @@
+{% extends 'base.html' %} {% block title %} Pengguna {% endblock %} {% block
+content %}
+<div
+  class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4"
+>
+  <div>
+    <div class="eyebrow">DATA BIOMETRIK PRIVAT</div>
+    <h1 class="page-title">Pengguna terdaftar</h1>
+    <p class="text-secondary mb-0">
+      Embedding wajah hanya dapat dikelola admin dan tidak dikirim ke browser.
+    </p>
+  </div>
+
+  <button
+    class="btn btn-primary"
+    data-bs-toggle="modal"
+    data-bs-target="#user-modal"
+    onclick="newUser()"
+  >
+    <i class="bi bi-person-plus me-1"></i>
+    Daftarkan wajah
+  </button>
+</div>
+
+<div id="users-error" class="alert alert-danger d-none"></div>
+
+<section class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between mb-3">
+      <h2 class="section-title">Daftar pengguna</h2>
+      <input
+        id="user-search"
+        class="form-control form-control-sm w-auto"
+        placeholder="Cari"
+      />
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>NIM / ID</th>
+            <th>Kelas / Divisi</th>
+            <th>Email</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="users-table"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="modal fade" id="user-modal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">PENDAFTARAN</div>
+          <h2 class="modal-title section-title" id="modal-title">
+            Daftarkan pengguna
+          </h2>
+        </div>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="enroll-alert" class="alert alert-danger d-none"></div>
+
+        <form id="user-form">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nama lengkap</label>
+              <input
+                name="full_name"
+                class="form-control"
+                required
+                maxlength="150"
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">NIM / ID</label>
+              <input
+                name="student_id"
+                class="form-control"
+                required
+                maxlength="64"
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Kelas / Divisi</label>
+              <input
+                name="class_name"
+                class="form-control"
+                required
+                maxlength="120"
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email (opsional)</label>
+              <input name="email" type="email" class="form-control" />
+            </div>
+          </div>
+
+          <div id="capture-section" class="mt-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <label class="form-label fw-semibold">
+                Sampel wajah
+                <span class="text-secondary fw-normal">
+                  (ambil 3 sampel dengan sedikit perubahan arah)
+                </span>
+              </label>
+              <span id="sample-count" class="badge text-bg-light"> 0 / 3 </span>
+            </div>
+
+            <div class="enroll-camera">
+              <video id="enroll-video" autoplay muted playsinline></video>
+              <button
+                type="button"
+                id="capture-btn"
+                class="btn btn-success btn-sm"
+              >
+                <i class="bi bi-camera me-1"></i>
+                Ambil sampel
+              </button>
+              <div id="enroll-camera-message" class="small text-white enroll-camera-message">
+                Kamera belum aktif
+              </div>
+            </div>
+
+            <div id="sample-thumbs" class="d-flex gap-2 mt-2"></div>
+          </div>
+
+          <div class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" id="consent" />
+            <label class="form-check-label small" for="consent">
+              Saya telah memperoleh persetujuan pengguna untuk memproses data
+              biometrik wajahnya.
+            </label>
+          </div>
+
+          <button class="btn btn-primary mt-3" id="save-user">
+            <i class="bi bi-check2 me-1"></i>
+            Simpan pendaftaran
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/users.js') }}"></script>
+{% endblock %}

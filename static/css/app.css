@@ -1,0 +1,368 @@
+:root {
+  --navy: #102d4d;
+  --navy2: #173e65;
+  --green: #1dba78;
+  --ink: #172a3a;
+  --muted: #708090;
+  --surface: #fff;
+  --bg: #f4f7fa;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+.app-nav {
+  background: linear-gradient(110deg, var(--navy), var(--navy2));
+  box-shadow: 0 4px 16px #0a25401c;
+}
+.navbar-brand {
+  letter-spacing: -0.3px;
+}
+.page-title {
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  font-weight: 750;
+  letter-spacing: -1.3px;
+  margin: 0.2rem 0 0.45rem;
+  color: var(--navy);
+}
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #778b9e;
+}
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.card {
+  border-radius: 17px;
+}
+.clock-card {
+  background: white;
+  border: 1px solid #e5edf3;
+  border-radius: 15px;
+  padding: 10px 18px;
+  text-align: right;
+  min-width: 166px;
+}
+.clock {
+  font-size: 1.55rem;
+  line-height: 1.1;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
+}
+.video-wrap {
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0d1c29;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+.face-guide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.face-guide span {
+  width: min(40%, 230px);
+  height: 70%;
+  border: 2px solid #42e1a2;
+  border-radius: 48% 48% 42% 42%;
+  box-shadow:
+    0 0 0 999px #06152422,
+    inset 0 0 24px #40e3a333;
+}
+.scan-line {
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  height: 1px;
+  top: 24%;
+  background: #45edb4aa;
+  box-shadow: 0 0 12px #45edb4;
+  animation: scan 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes scan {
+  to {
+    top: 74%;
+  }
+}
+.camera-overlay {
+  position: absolute;
+  inset: 0;
+  background: #071725c9;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.camera-state {
+  padding: 6px 10px;
+  border-radius: 30px;
+  background: #f0f3f5;
+  color: #6a7884;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.camera-state.active {
+  color: #128151;
+  background: #e2f7ed;
+}
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  background: #1dba78;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #1dba7828;
+}
+.privacy-note {
+  font-size: 0.76rem;
+  color: #638171;
+  background: #f0faf5;
+  padding: 9px 11px;
+  border-radius: 8px;
+}
+.result-panel {
+  min-height: 240px;
+  padding: 22px 14px;
+  border-radius: 13px;
+  text-align: center;
+  background: #f5f8fb;
+  transition: 0.2s;
+}
+.result-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: #e7eef5;
+  color: #54708a;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+}
+.result-panel.result-recognized {
+  background: #effaf4;
+}
+.result-recognized .result-icon {
+  background: #d8f4e5;
+  color: #11945c;
+}
+.result-panel.result-liveness {
+  background: #eef6ff;
+}
+.result-liveness .result-icon {
+  background: #dcecff;
+  color: #3479bd;
+}
+.result-panel.result-unknown {
+  background: #fff7ed;
+}
+.result-unknown .result-icon {
+  background: #ffebd4;
+  color: #c47520;
+}
+.person-info {
+  background: white;
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+.person-name {
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: var(--navy);
+}
+.table > :not(caption) > * > * {
+  padding: 0.8rem 0.65rem;
+}
+.table thead th {
+  font-size: 0.74rem;
+  color: #7b8b99;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom-color: #e9eef2;
+  white-space: nowrap;
+}
+.table td {
+  font-size: 0.88rem;
+}
+.login-wrap {
+  max-width: 470px;
+  margin: 2rem auto;
+}
+.brand-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #e8f3fc;
+  color: #1769aa;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e8edf1;
+  border-radius: 15px;
+  padding: 20px;
+  height: 128px;
+}
+.stat-card span {
+  font-size: 0.82rem;
+  color: #6b7e8d;
+}
+.stat-card strong {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.stat-card i {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  font-size: 1.35rem;
+  color: #3979ac;
+}
+.stat-card.green i {
+  color: #1dba78;
+}
+.stat-card.amber i {
+  color: #d49a31;
+}
+.stat-card.violet i {
+  color: #7771c9;
+}
+.enroll-camera {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  aspect-ratio: 16/9;
+  min-height: 280px;
+  background: #12283b;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 14px;
+  gap: 10px;
+}
+.enroll-camera video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+.enroll-camera:after {
+  content: "";
+  position: absolute;
+  inset: 12% 28%;
+  border: 2px solid #50dda2;
+  border-radius: 48% 48% 44% 44%;
+  pointer-events: none;
+}
+.enroll-camera button,
+.enroll-camera div {
+  z-index: 1;
+}
+.enroll-camera-message {
+  max-width: 55%;
+  text-shadow: 0 1px 4px #000;
+}
+.sample-thumb {
+  position: relative;
+  width: 68px;
+  height: 54px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #edf1f4;
+}
+.sample-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sample-thumb span {
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  background: #102d4d;
+  color: white;
+  border-radius: 10px;
+  padding: 0 5px;
+  font-size: 0.7rem;
+}
+.modal-content {
+  border-radius: 17px;
+}
+.btn-primary {
+  background: #145d94;
+  border-color: #145d94;
+}
+.btn-primary:hover {
+  background: #104e7e;
+  border-color: #104e7e;
+}
+.form-control {
+  border-color: #dbe3e9;
+}
+.form-control:focus {
+  border-color: #6da9d4;
+  box-shadow: 0 0 0 0.2rem #267cbb1c;
+}
+@media (max-width: 575px) {
+  main.container {
+    padding-top: 1.5rem !important;
+  }
+  .clock-card {
+    text-align: left;
+    width: 100%;
+  }
+  .result-panel {
+    min-height: 200px;
+  }
+  .video-wrap {
+    width: 100%;
+  }
+  .enroll-camera {
+    width: 100%;
+    max-width: 100%;
+    min-height: auto;
+  }
+  .enroll-camera-message {
+    font-size: 0.7rem;
+  }
+}
